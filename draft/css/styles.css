@@ -270,6 +270,27 @@ ol {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.site-header--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.site-header--overlay .nav-cta {
+  background-color: transparent;
+  color: var(--ink-inverse);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.site-header--overlay .nav-cta:hover {
+  background-color: var(--surface-light);
+  color: var(--ink-primary);
+  border-color: var(--surface-light);
+}
+
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -541,15 +562,16 @@ ol {
   z-index: 2;
 }
 
-/* Home Hero (matches 1.jpeg) */
+/* Home Hero (matches 1.jpeg — flows seamlessly under transparent overlay header) */
 .hero--home {
-  min-height: clamp(27rem, 38vw, 35.5rem);
+  min-height: clamp(31rem, 42vw, 39.5rem);
+  padding-top: 4.5rem;
   display: flex;
   align-items: center;
 }
 
 .hero--home .hero__inner {
-  padding-block: clamp(3rem, 5.5vw, 4.75rem) clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .hero--home .hero__content {
@@ -643,34 +665,38 @@ ol {
   background-color: var(--ink-inverse);
 }
 
-/* About Us Hero: tall enough for skyline reflection + covers baked-in top-left sky text (x<=44%, y<=56%) */
+/* About Us Hero: full 1920x600 panorama height + large left-anchored smooth gradient (zero oval patch) */
 .hero--about {
-  min-height: clamp(17.5rem, 26vw, 22.5rem);
+  min-height: clamp(22rem, 31.25vw, 29rem);
 }
 
 .hero--about .hero__canvas {
-  top: auto;
-  bottom: 0;
-  transform: none;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
 }
 
 .hero--about .hero__img {
-  object-position: right bottom;
+  object-position: right center;
 }
 
 .hero--about .hero__canvas::after {
-  background:
-    radial-gradient(ellipse 46% 58% at 21% 33%, #080808 72%, rgba(8, 8, 8, 0.92) 84%, rgba(8, 8, 8, 0) 100%),
-    linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0.88) 32%, rgba(8, 8, 8, 0) 56%),
-    linear-gradient(90deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.65) 36%, rgba(8, 8, 8, 0) 47%);
+  background: radial-gradient(
+    ellipse 50% 48% at 6% 30%,
+    #090909 0%,
+    #090909 75%,
+    rgba(9, 9, 9, 0.86) 84%,
+    rgba(9, 9, 9, 0.4) 93%,
+    rgba(9, 9, 9, 0) 100%
+  );
 }
 
 .hero--about .hero__scrim {
   background: linear-gradient(
     90deg,
-    rgba(8, 8, 8, 0.72) 0%,
-    rgba(8, 8, 8, 0.35) 34%,
-    rgba(8, 8, 8, 0) 50%
+    rgba(9, 9, 9, 0.55) 0%,
+    rgba(9, 9, 9, 0.2) 28%,
+    rgba(9, 9, 9, 0) 44%
   );
 }
 
@@ -1343,14 +1369,18 @@ select.form-control {
   .hero--about .hero__scrim {
     background: linear-gradient(
       90deg,
-      rgba(8, 8, 8, 0.85) 0%,
-      rgba(8, 8, 8, 0.5) 40%,
-      rgba(8, 8, 8, 0) 58%
+      rgba(8, 8, 8, 0.75) 0%,
+      rgba(8, 8, 8, 0.35) 34%,
+      rgba(8, 8, 8, 0) 48%
     );
   }
 }
 
 @media (max-width: 767px) {
+  .site-header--overlay:has(.nav-toggle:checked) {
+    background-color: var(--surface-dark-elevated);
+  }
+
   /* Mobile Navigation Drawer (Zero-JS pure CSS checkbox toggle) */
   .nav-burger {
     display: inline-flex;
@@ -1407,6 +1437,7 @@ select.form-control {
   /* Home Hero stacks clean text + portrait YX bottom sculpture on mobile */
   .hero--home {
     min-height: auto;
+    padding-top: 4.5rem;
     display: block;
   }
 
@@ -1415,7 +1446,7 @@ select.form-control {
   }
 
   .hero--home .hero__inner {
-    padding-block: var(--space-10) var(--space-6);
+    padding-block: var(--space-8) var(--space-6);
   }
 
   .hero--home .hero__actions {
@@ -1468,13 +1499,30 @@ select.form-control {
     );
   }
 
-  /* About Us mobile framing centers Burj Khalifa neatly behind bottom/right scrim */
+  /* About Us mobile stacks crisp typography above full-width bright Dubai skyline + Burj Khalifa */
   .hero--about {
-    min-height: 16rem;
+    min-height: auto;
+    display: block;
   }
 
-  .hero--about .hero__canvas {
-    right: -32%;
+  .hero--about .hero__media {
+    display: none;
+  }
+
+  .hero--about .hero__inner {
+    padding-block: var(--space-8) var(--space-4);
+  }
+
+  .hero__mobile-art--about {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero__mobile-art--about::before {
+    background: linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0.75) 10%, rgba(8, 8, 8, 0) 34%);
+  }
+
+  .hero__mobile-art--about .hero__mobile-img {
+    object-position: center 48%;
   }
 
   .services-overview__grid,
