@@ -28,8 +28,8 @@
   --tracking-brand: 0.2em;
 
   /* Surface & Ink Palette (Monochrome Editorial) */
-  --surface-dark: #080808;
-  --surface-dark-elevated: #121212;
+  --surface-dark: #000000;
+  --surface-dark-elevated: #0e0e0e;
   --surface-light: #ffffff;
   --surface-subtle: #fafafa;
   --surface-hover: #f5f5f5;
@@ -234,28 +234,16 @@ ol {
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
+  align-items: center;
   flex-shrink: 0;
 }
 
-.brand__mark {
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
-}
-
-.brand__sub {
-  font-family: var(--font-eyebrow);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: var(--tracking-brand);
-  text-transform: uppercase;
-  white-space: nowrap;
+.brand__logo {
+  display: block;
+  height: clamp(2.25rem, 3.1vw, 2.65rem);
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 /* ==========================================================================
@@ -298,10 +286,6 @@ ol {
   gap: var(--space-6);
   min-height: 4.5rem;
   padding-block: var(--space-3);
-}
-
-.site-header .brand__sub {
-  color: var(--ink-inverse-secondary);
 }
 
 /* Hidden checkbox controls mobile drawer cleanly without JS dependencies */
@@ -611,20 +595,20 @@ ol {
 .hero--home .hero__canvas::after {
   background: linear-gradient(
     90deg,
-    #080808 0%,
-    #080808 43%,
-    rgba(8, 8, 8, 0.88) 44.8%,
-    rgba(8, 8, 8, 0) 49%
+    #000000 0%,
+    #000000 43%,
+    rgba(0, 0, 0, 0.88) 44.8%,
+    rgba(0, 0, 0, 0) 49%
   );
 }
 
 .hero--home .hero__scrim {
   background: linear-gradient(
     90deg,
-    #080808 0%,
-    rgba(8, 8, 8, 0.94) 36%,
-    rgba(8, 8, 8, 0.35) 52%,
-    rgba(8, 8, 8, 0) 64%
+    #000000 0%,
+    rgba(0, 0, 0, 0.94) 36%,
+    rgba(0, 0, 0, 0.35) 52%,
+    rgba(0, 0, 0, 0) 64%
   );
 }
 
@@ -876,6 +860,154 @@ ol {
 
 .impact-card:hover .impact-card__img {
   transform: scale(1.03);
+}
+
+/* Clients Marquee Carousel (Home) */
+.clients-section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  background-color: var(--surface-light);
+  border-top: 1px solid var(--border-light);
+}
+
+.clients-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.clients-header__eyebrow {
+  color: var(--ink-secondary);
+}
+
+.clients-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.clients-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: clamp(2.5rem, 5.5vw, 4.75rem);
+  padding-right: clamp(2.5rem, 5.5vw, 4.75rem);
+  animation: clients-marquee 26s linear infinite;
+}
+
+.clients-marquee:hover .clients-track,
+.clients-marquee:focus-within .clients-track {
+  animation-play-state: paused;
+}
+
+.client-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 3.5rem;
+  padding-inline: var(--space-2);
+  color: var(--ink-secondary);
+  opacity: 0.72;
+  transition: opacity var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.client-tile:hover {
+  color: var(--ink-primary);
+  opacity: 1;
+}
+
+.client-tile svg {
+  height: 2.35rem;
+  width: auto;
+}
+
+@keyframes clients-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Our Team / Leadership Section (before CTA band) */
+.team-grid {
+  display: grid;
+  grid-template-columns: minmax(14rem, 34%) minmax(0, 1fr);
+  gap: var(--space-8) clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.team-intro__eyebrow {
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.team-feature {
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+  border-left: 1px solid var(--border-light);
+}
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.team-card__media {
+  width: clamp(10.5rem, 20vw, 14.5rem);
+  flex-shrink: 0;
+  aspect-ratio: 284 / 300;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-light);
+}
+
+.team-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%) contrast(1.06);
+  transition: transform 360ms var(--ease-out), filter 360ms var(--ease-out);
+}
+
+.team-card:hover .team-card__img {
+  transform: scale(1.02);
+}
+
+.team-card__body {
+  min-width: 0;
+}
+
+.team-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-primary);
+}
+
+.team-card__role {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.team-card__rule {
+  display: block;
+  width: 2.25rem;
+  height: 1.5px;
+  margin-top: var(--space-4);
+  background-color: var(--ink-primary);
 }
 
 /* Bottom Dark CTA Band on Home */
@@ -1226,6 +1358,64 @@ select.form-control {
   display: none;
 }
 
+.form-status__link {
+  text-decoration: underline;
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+/* Social Links (Footer & Contact) */
+.social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--ink-inverse-secondary);
+  transition: color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+}
+
+.social-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.social-link:hover {
+  color: var(--ink-inverse);
+  border-color: var(--ink-inverse);
+}
+
+.site-footer--light .social-link,
+.social-links--light .social-link {
+  color: var(--ink-secondary);
+  border-color: var(--border-strong);
+}
+
+.site-footer--light .social-link:hover,
+.social-links--light .social-link:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  background-color: var(--surface-hover);
+}
+
+.contact-info__social {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
 /* ==========================================================================
    Site Footer (Consistent structure, dark editorial & Home light variant)
    ========================================================================== */
@@ -1262,13 +1452,16 @@ select.form-control {
 .site-footer__brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
 }
 
-.site-footer--light .site-footer__brand {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
+.site-footer--dark .brand__logo {
+  height: 2.25rem;
+}
+
+.site-footer--light .brand__logo {
+  height: 2.35rem;
+  filter: invert(1) contrast(1.15);
+  mix-blend-mode: multiply;
 }
 
 .site-footer__divider {
@@ -1324,10 +1517,10 @@ select.form-control {
   .hero--home .hero__scrim {
     background: linear-gradient(
       90deg,
-      #080808 0%,
-      rgba(8, 8, 8, 0.95) 42%,
-      rgba(8, 8, 8, 0.45) 56%,
-      rgba(8, 8, 8, 0) 68%
+      #000000 0%,
+      rgba(0, 0, 0, 0.95) 42%,
+      rgba(0, 0, 0, 0.45) 56%,
+      rgba(0, 0, 0, 0) 68%
     );
   }
 
@@ -1354,11 +1547,13 @@ select.form-control {
   }
 
   .about-split,
+  .team-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
 
   .about-split__body,
+  .team-feature,
   .contact-form-wrap {
     padding-left: 0;
     padding-top: var(--space-6);
@@ -1474,7 +1669,7 @@ select.form-control {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0) 24%);
+    background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 24%);
   }
 
   .hero__mobile-img {
@@ -1571,6 +1766,15 @@ select.form-control {
     gap: var(--space-8);
   }
 
+  .team-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .team-card__media {
+    width: min(100%, 15rem);
+  }
+
   .contact-form {
     grid-template-columns: 1fr;
   }
@@ -1604,5 +1808,22 @@ select.form-control {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .clients-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .clients-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    animation: none;
+  }
+
+  .client-tile[aria-hidden="true"] {
+    display: none;
   }
 }
